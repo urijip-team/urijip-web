@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { createBrowserRouter } from 'react-router'
 import AdminLayout from '@/components/AdminLayout'
 import RequireAuth from '@/components/RequireAuth'
+import FamiliesPage from '@/features/families/FamiliesPage'
 import UserDetailPage from '@/features/users/UserDetailPage'
 import UsersPage from '@/features/users/UsersPage'
 import LoginPage from '@/pages/LoginPage'
@@ -11,6 +12,7 @@ import { menus } from '@/app/menus'
 /** 메뉴 경로별 화면. 없는 메뉴는 PlaceholderPage를 보여 준다. */
 const screens: Record<string, ReactNode> = {
   '/users': <UsersPage />,
+  '/families': <FamiliesPage />,
 }
 
 export const router = createBrowserRouter([
