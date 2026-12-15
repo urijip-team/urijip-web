@@ -3,6 +3,7 @@ import { createBrowserRouter } from 'react-router'
 import AdminLayout from '@/components/AdminLayout'
 import RequireAuth from '@/components/RequireAuth'
 import FamiliesPage from '@/features/families/FamiliesPage'
+import InquiriesPage from '@/features/inquiries/InquiriesPage'
 import ReportsPage from '@/features/reports/ReportsPage'
 import UserDetailPage from '@/features/users/UserDetailPage'
 import UsersPage from '@/features/users/UsersPage'
@@ -15,6 +16,7 @@ const screens: Record<string, ReactNode> = {
   '/users': <UsersPage />,
   '/families': <FamiliesPage />,
   '/reports': <ReportsPage />,
+  '/inquiries': <InquiriesPage />,
 }
 
 export const router = createBrowserRouter([
