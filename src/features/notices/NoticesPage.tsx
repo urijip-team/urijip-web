@@ -67,7 +67,7 @@ export default function NoticesPage() {
         <NoticeForm
           key={editing.id}
           initial={editing}
-          submitLabel="수정"
+          submitLabel="저장"
           submitting={update.isPending}
           onSubmit={(input) => update.mutate({ id: editing.id, input })}
           onCancel={() => setEditing(null)}
