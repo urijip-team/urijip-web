@@ -3,6 +3,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import Badge, { type BadgeTone } from '@/components/Badge'
 import Pagination from '@/components/Pagination'
 import QueryState from '@/components/QueryState'
+import ReportActions from '@/features/reports/ReportActions'
 import ReportTarget from '@/features/reports/ReportTarget'
 import { reportStatusLabels, reportsApi, type ReportStatus } from '@/features/reports/reportsApi'
 import { formatDateTime } from '@/lib/format'
@@ -57,12 +58,13 @@ export default function ReportsPage() {
                 <th>신고한 회원</th>
                 <th>상태</th>
                 <th>신고일</th>
+                <th>처리</th>
               </tr>
             </thead>
             <tbody>
               {query.data.content.length === 0 && (
                 <tr>
-                  <td className="empty" colSpan={6}>
+                  <td className="empty" colSpan={7}>
                     신고가 없습니다.
                   </td>
                 </tr>
@@ -86,6 +88,9 @@ export default function ReportsPage() {
                     {report.handledBy && <div className="muted">{report.handledBy.name} 처리</div>}
                   </td>
                   <td>{formatDateTime(report.createdAt)}</td>
+                  <td>
+                    <ReportActions report={report} />
+                  </td>
                 </tr>
               ))}
             </tbody>
