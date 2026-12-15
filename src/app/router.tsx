@@ -4,6 +4,7 @@ import AdminLayout from '@/components/AdminLayout'
 import RequireAuth from '@/components/RequireAuth'
 import FamiliesPage from '@/features/families/FamiliesPage'
 import InquiriesPage from '@/features/inquiries/InquiriesPage'
+import LogsPage from '@/features/adminLogs/LogsPage'
 import NoticesPage from '@/features/notices/NoticesPage'
 import ReportsPage from '@/features/reports/ReportsPage'
 import UserDetailPage from '@/features/users/UserDetailPage'
@@ -19,6 +20,7 @@ const screens: Record<string, ReactNode> = {
   '/reports': <ReportsPage />,
   '/inquiries': <InquiriesPage />,
   '/notices': <NoticesPage />,
+  '/logs': <LogsPage />,
 }
 
 export const router = createBrowserRouter([
