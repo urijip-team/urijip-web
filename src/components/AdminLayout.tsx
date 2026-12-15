@@ -1,8 +1,11 @@
 import { NavLink, Outlet } from 'react-router'
 import { menus } from '@/app/menus'
+import { useAuth } from '@/auth/useAuth'
 import './AdminLayout.css'
 
 export default function AdminLayout() {
+  const { admin, logout } = useAuth()
+
   return (
     <div className="admin-layout">
       <aside className="admin-sidebar">
@@ -14,6 +17,12 @@ export default function AdminLayout() {
             </NavLink>
           ))}
         </nav>
+        <div className="admin-account">
+          <span>{admin?.name}</span>
+          <button type="button" onClick={() => void logout()}>
+            로그아웃
+          </button>
+        </div>
       </aside>
       <main className="admin-content">
         <Outlet />

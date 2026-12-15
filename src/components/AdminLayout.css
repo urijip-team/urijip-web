@@ -4,6 +4,8 @@
 }
 
 .admin-sidebar {
+  display: flex;
+  flex-direction: column;
   width: 220px;
   padding: 24px 16px;
   background: #ffffff;
@@ -41,4 +43,21 @@
 .admin-content {
   flex: 1;
   padding: 32px;
+}
+
+.admin-account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.admin-account button {
+  padding: 4px 8px;
+  border: 1px solid #ccd1d7;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
 }
