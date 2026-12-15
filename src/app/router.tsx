@@ -1,9 +1,16 @@
+import type { ReactNode } from 'react'
 import { createBrowserRouter } from 'react-router'
 import AdminLayout from '@/components/AdminLayout'
 import RequireAuth from '@/components/RequireAuth'
+import UsersPage from '@/features/users/UsersPage'
 import LoginPage from '@/pages/LoginPage'
 import PlaceholderPage from '@/pages/PlaceholderPage'
 import { menus } from '@/app/menus'
+
+/** 메뉴 경로별 화면. 없는 메뉴는 PlaceholderPage를 보여 준다. */
+const screens: Record<string, ReactNode> = {
+  '/users': <UsersPage />,
+}
 
 export const router = createBrowserRouter([
   { path: '/login', element: <LoginPage /> },
@@ -15,7 +22,7 @@ export const router = createBrowserRouter([
     ),
     children: menus.map((menu) => ({
       path: menu.path,
-      element: <PlaceholderPage title={menu.label} />,
+      element: screens[menu.path] ?? <PlaceholderPage title={menu.label} />,
     })),
   },
 ])
