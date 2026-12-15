@@ -24,6 +24,11 @@ let sessionExpiredListener: (() => void) | null = null
 /** 토큰 재발급까지 실패해 다시 로그인해야 할 때 부를 함수를 정한다. */
 export function onSessionExpired(listener: () => void) {
   sessionExpiredListener = listener
+  return () => {
+    if (sessionExpiredListener === listener) {
+      sessionExpiredListener = null
+    }
+  }
 }
 
 let reissuing: Promise<string> | null = null
