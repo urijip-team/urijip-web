@@ -62,7 +62,7 @@ src/
 │   ├── families/    # 가족 관리 (/admin/families)
 │   ├── reports/     # 신고 관리 (/admin/reports)
 │   ├── inquiries/   # 문의 관리 (/admin/inquiries)
-│   ├── notices/     # 공지 관리 (/admin/notices, 목록은 GET /api/notices)
+│   ├── notices/     # 공지 관리 (/admin/notices)
 │   └── adminLogs/   # 관리자 기록 (/admin/logs)
 ├── lib/          # 날짜·숫자 표시
 ├── pages/        # 로그인, 404
