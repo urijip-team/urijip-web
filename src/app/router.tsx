@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { createBrowserRouter } from 'react-router'
 import AdminLayout from '@/components/AdminLayout'
 import RequireAuth from '@/components/RequireAuth'
+import UserDetailPage from '@/features/users/UserDetailPage'
 import UsersPage from '@/features/users/UsersPage'
 import LoginPage from '@/pages/LoginPage'
 import PlaceholderPage from '@/pages/PlaceholderPage'
@@ -20,9 +21,12 @@ export const router = createBrowserRouter([
         <AdminLayout />
       </RequireAuth>
     ),
-    children: menus.map((menu) => ({
-      path: menu.path,
-      element: screens[menu.path] ?? <PlaceholderPage title={menu.label} />,
-    })),
+    children: [
+      ...menus.map((menu) => ({
+        path: menu.path,
+        element: screens[menu.path] ?? <PlaceholderPage title={menu.label} />,
+      })),
+      { path: '/users/:userId', element: <UserDetailPage /> },
+    ],
   },
 ])
