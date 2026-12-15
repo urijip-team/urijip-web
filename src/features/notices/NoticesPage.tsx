@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toApiError } from '@/api/client'
+import Badge from '@/components/Badge'
 import Pagination from '@/components/Pagination'
 import QueryState from '@/components/QueryState'
 import NoticeForm from '@/features/notices/NoticeForm'
@@ -86,6 +87,8 @@ export default function NoticesPage() {
               <tr>
                 <th>ID</th>
                 <th>제목</th>
+                <th>푸시</th>
+                <th>작성자</th>
                 <th>작성일</th>
                 <th />
               </tr>
@@ -93,7 +96,7 @@ export default function NoticesPage() {
             <tbody>
               {query.data.content.length === 0 && (
                 <tr>
-                  <td className="empty" colSpan={4}>
+                  <td className="empty" colSpan={6}>
                     공지가 없습니다.
                   </td>
                 </tr>
@@ -102,6 +105,14 @@ export default function NoticesPage() {
                 <tr key={notice.id}>
                   <td>{notice.id}</td>
                   <td>{notice.title}</td>
+                  <td>
+                    {notice.isPushed ? (
+                      <Badge tone="blue">보냄</Badge>
+                    ) : (
+                      <Badge tone="gray">안 보냄</Badge>
+                    )}
+                  </td>
+                  <td>{notice.createdBy.name}</td>
                   <td>{formatDateTime(notice.createdAt)}</td>
                   <td>
                     <div className="toolbar" style={{ margin: 0 }}>

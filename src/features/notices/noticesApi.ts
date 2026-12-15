@@ -5,10 +5,14 @@ import type { Page } from '@/api/types'
 export const MAX_TITLE_LENGTH = 100
 export const MAX_CONTENT_LENGTH = 5000
 
+/** 관리자용 공지 (AdminNoticeResponse) */
 export interface Notice {
   id: number
   title: string
   content: string
+  /** 전체 푸시를 보낸 적이 있는지 */
+  isPushed: boolean
+  createdBy: { id: number; name: string }
   createdAt: string
 }
 
@@ -20,9 +24,9 @@ export interface NoticeInput {
 }
 
 export const noticesApi = {
-  /** GET /api/notices. 관리자용 목록 API가 없어 앱과 같은 목록을 쓴다 */
+  /** GET /admin/notices. 최신순 */
   list: (page: number) =>
-    request<Page<Notice>>({ url: '/api/notices', params: { page, size: 20 } }),
+    request<Page<Notice>>({ url: '/admin/notices', params: { page, size: 20 } }),
 
   /** POST /admin/notices */
   create: (input: NoticeInput) =>
