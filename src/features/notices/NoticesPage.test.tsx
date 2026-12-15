@@ -31,6 +31,24 @@ describe('NoticesPage', () => {
     vi.spyOn(window, 'confirm').mockReturnValue(true)
   })
 
+  it('목록에 푸시 여부와 작성자를 보여 준다', async () => {
+    vi.mocked(noticesApi.list).mockResolvedValue({
+      content: [notice, { ...notice, id: 9, title: '새 기능', isPushed: true }],
+      page: 0,
+      size: 20,
+      totalElements: 2,
+      totalPages: 1,
+    })
+    renderPage(<NoticesPage />)
+
+    const pushedRow = (await screen.findByText('새 기능')).closest('tr')!
+    const plainRow = screen.getByText('점검 안내').closest('tr')!
+
+    expect(within(pushedRow).getByText('보냄')).toBeInTheDocument()
+    expect(within(plainRow).getByText('안 보냄')).toBeInTheDocument()
+    expect(within(plainRow).getByText('운영자')).toBeInTheDocument()
+  })
+
   it('새 공지를 푸시와 함께 등록한다', async () => {
     vi.mocked(noticesApi.create).mockResolvedValue({ ...notice, id: 9 })
     renderPage(<NoticesPage />)
