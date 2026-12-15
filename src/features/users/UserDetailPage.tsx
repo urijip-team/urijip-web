@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
 import QueryState from '@/components/QueryState'
+import UserStatusActions from '@/features/users/UserStatusActions'
 import UserStatusBadge from '@/features/users/UserStatusBadge'
 import { usersApi } from '@/features/users/usersApi'
 import { formatDateTime } from '@/lib/format'
@@ -12,7 +13,7 @@ const reportTargetLabels = { USER: '회원', PHOTO: '사진' } as const
 export default function UserDetailPage() {
   const userId = Number(useParams().userId)
   const query = useQuery({
-    queryKey: ['users', userId],
+    queryKey: ['users', 'detail', userId],
     queryFn: () => usersApi.get(userId),
   })
   const user = query.data
@@ -26,6 +27,7 @@ export default function UserDetailPage() {
       <QueryState isPending={query.isPending} error={query.error} />
       {user && (
         <>
+          <UserStatusActions user={user} />
           <dl className="card detail-list">
             <dt>ID</dt>
             <dd>{user.id}</dd>

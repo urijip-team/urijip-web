@@ -14,7 +14,7 @@ export default function UsersPage() {
   const [page, setPage] = useState(0)
 
   const query = useQuery({
-    queryKey: ['users', { keyword, status, page }],
+    queryKey: ['users', 'list', { keyword, status, page }],
     queryFn: () => usersApi.search({ keyword, status: status || undefined, page }),
     placeholderData: keepPreviousData,
   })
