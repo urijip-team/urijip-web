@@ -10,6 +10,7 @@ import ReportsPage from '@/features/reports/ReportsPage'
 import UserDetailPage from '@/features/users/UserDetailPage'
 import UsersPage from '@/features/users/UsersPage'
 import LoginPage from '@/pages/LoginPage'
+import NotFoundPage from '@/pages/NotFoundPage'
 
 // 메뉴 경로는 app/menus.ts와 같다.
 export const router = createBrowserRouter([
@@ -29,6 +30,7 @@ export const router = createBrowserRouter([
       { path: '/inquiries', element: <InquiriesPage /> },
       { path: '/notices', element: <NoticesPage /> },
       { path: '/logs', element: <LogsPage /> },
+      { path: '*', element: <NotFoundPage /> },
     ],
   },
 ])
