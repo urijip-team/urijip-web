@@ -1,10 +1,20 @@
 import axios, { AxiosError, type AxiosRequestConfig } from 'axios'
 import { env } from '@/config/env'
 import { ApiError, type ApiResponse } from '@/api/types'
+import { tokenStorage } from '@/auth/tokenStorage'
 
 export const http = axios.create({
   baseURL: env.apiBaseUrl,
   headers: { 'Content-Type': 'application/json' },
+})
+
+// 저장된 Access 토큰을 모든 요청에 붙인다.
+http.interceptors.request.use((config) => {
+  const accessToken = tokenStorage.getAccessToken()
+  if (accessToken) {
+    config.headers.Authorization = `Bearer ${accessToken}`
+  }
+  return config
 })
 
 /** 요청을 보내고 ApiResponse의 data만 돌려준다. 실패하면 ApiError를 던진다. */
