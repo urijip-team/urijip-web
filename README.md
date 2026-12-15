@@ -20,3 +20,29 @@
 
 - React
 
+## 서버 연동
+
+API는 [urijip-server](https://github.com/urijip-team/urijip-server)가 제공합니다. 서버를 로컬에서 띄우면 <http://localhost:8080/swagger-ui.html>에서 API 문서를 볼 수 있습니다.
+
+- 관리자 API는 `/admin/...`이고, ADMIN 계정만 쓸 수 있습니다.
+
+| 경로 | 내용 |
+| --- | --- |
+| `/admin/auth` | 관리자 로그인 |
+| `/admin/stats` | 통계 |
+| `/admin/users` | 회원 |
+| `/admin/families` | 가족 그룹 |
+| `/admin/reports` | 신고 |
+| `/admin/inquiries` | 문의 |
+| `/admin/notices` | 공지 |
+| `/admin/logs` | 관리자 기록 |
+
+- 로그인하면 Access 토큰(30분)과 Refresh 토큰(14일)을 받습니다. 요청마다 `Authorization: Bearer <Access 토큰>` 헤더를 붙입니다.
+- 같은 이메일로 10분 안에 5번 틀리면 10분 동안 로그인이 막힙니다(429 `TOO_MANY_LOGIN_ATTEMPTS`).
+- 모든 응답은 같은 형식입니다. 실패하면 `error.code`로 원인을 구분합니다.
+
+```json
+{ "success": true, "data": { }, "error": null }
+{ "success": false, "data": null, "error": { "code": "USER_NOT_FOUND", "message": "존재하지 않는 회원입니다" } }
+```
+
