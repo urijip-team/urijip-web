@@ -46,3 +46,10 @@ API는 [urijip-server](https://github.com/urijip-team/urijip-server)가 제공�
 { "success": false, "data": null, "error": { "code": "USER_NOT_FOUND", "message": "존재하지 않는 회원입니다" } }
 ```
 
+## CORS
+
+서버는 허용한 출처의 브라우저 요청만 받습니다.
+
+- 로컬: `http://localhost:5173`, `http://localhost:3000`. 개발 서버는 이 둘 중 하나의 포트로 띄웁니다.
+- 운영: 서버의 `CORS_ALLOWED_ORIGINS` 환경변수에 관리자 웹 주소를 넣어야 합니다.
+
