@@ -1,0 +1,15 @@
+.detail-list {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 10px 16px;
+  margin: 0 0 24px;
+}
+
+.detail-list dt {
+  color: #57606a;
+  font-weight: 600;
+}
+
+.detail-list dd {
+  margin: 0;
+}

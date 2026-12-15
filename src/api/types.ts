@@ -22,3 +22,12 @@ export class ApiError extends Error {
     this.status = status
   }
 }
+
+/** 서버의 목록 응답 (PageResponse). page는 0부터 센다. */
+export interface Page<T> {
+  content: T[]
+  page: number
+  size: number
+  totalElements: number
+  totalPages: number
+}

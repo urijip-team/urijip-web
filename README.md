@@ -54,15 +54,26 @@ src/
 ├── api/          # axios 클라이언트, 공통 응답 타입(ApiResponse, ApiError)
 ├── app/          # 라우터, 메뉴, TanStack Query 설정
 ├── auth/         # 로그인 API, 토큰 저장, AuthProvider, useAuth
-├── components/   # 레이아웃, 로그인 확인(RequireAuth)
+├── components/   # 레이아웃, 로그인 확인, 페이지 이동, 상태 표시 등 공통 컴포넌트
 ├── config/       # 환경변수
-├── pages/        # 화면. 메뉴 화면은 아직 PlaceholderPage
-└── test/         # 테스트 설정
+├── features/     # 메뉴별 API와 화면
+│   ├── dashboard/   # 대시보드 (GET /admin/stats)
+│   ├── users/       # 회원 관리 (/admin/users)
+│   ├── families/    # 가족 관리 (/admin/families)
+│   ├── reports/     # 신고 관리 (/admin/reports)
+│   ├── inquiries/   # 문의 관리 (/admin/inquiries)
+│   ├── notices/     # 공지 관리 (/admin/notices, 목록은 GET /api/notices)
+│   └── adminLogs/   # 관리자 기록 (/admin/logs)
+├── lib/          # 날짜·숫자 표시
+├── pages/        # 로그인, 404
+└── test/         # 테스트 설정, 화면 테스트 도우미(renderPage)
 ```
 
 - 서버를 부를 때는 `api/client`의 `request`를 씁니다. 응답의 `data`만 돌려주고, 실패하면 `ApiError`(`code`, `message`, `status`)를 던집니다.
 - Access 토큰이 만료되면(`TOKEN_EXPIRED`) 자동으로 재발급받아 다시 보냅니다. 재발급도 실패하면 로그인 화면으로 돌아갑니다.
-- 새 화면은 `pages/`에 만들고 `app/router.tsx`의 `PlaceholderPage`를 바꿉니다.
+- 메뉴마다 `features/<메뉴>/`에 `xxxApi.ts`(요청과 타입)와 화면을 둡니다. 새 화면은 `app/router.tsx`와 `app/menus.ts`에 경로를 추가합니다.
+- 목록과 상세는 TanStack Query 키를 `['users', 'list', ...]`, `['users', 'detail', id]`처럼 나눕니다. 데이터를 바꾼 뒤에는 목록 키만 무효화하고 상세는 응답으로 바로 갱신합니다.
+- 화면 테스트는 `test/render.tsx`의 `renderPage`로 감싸고, API 모듈을 `vi.mock`으로 바꿉니다.
 
 ## 서버 연동
 
