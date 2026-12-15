@@ -2,8 +2,6 @@
 
 가족 안전 + 소통 앱 '우리집'의 관리자 웹입니다. 운영자가 회원·가족 그룹·신고·문의·공지를 관리합니다.
 
-> 개발 준비 중입니다. 프로젝트를 세팅하면 이 문서를 함께 채웁니다.
-
 ## 주요 기능
 
 | 메뉴 | 설명 |
@@ -18,7 +16,53 @@
 
 ## 기술 스택
 
-- React
+| 기술 | 용도 |
+| --- | --- |
+| React 19 + TypeScript | 화면 |
+| Vite | 개발 서버, 빌드 |
+| React Router | 화면 이동 |
+| TanStack Query | 서버 데이터 조회·캐시 |
+| axios | HTTP 요청 (토큰 자동 첨부, 만료 시 재발급) |
+| oxlint, Prettier | 린트, 코드 형식 |
+| Vitest, Testing Library | 테스트 |
+| GitHub Actions | PR마다 린트·테스트·빌드 |
+
+## 시작하기
+
+준비물은 Node.js 26입니다(`.nvmrc`). 서버([urijip-server](https://github.com/urijip-team/urijip-server))를 로컬에서 함께 띄워 둡니다.
+
+```bash
+git clone https://github.com/urijip-team/urijip-web.git
+cd urijip-web
+npm install
+cp .env.example .env.local   # 서버 주소. 기본값은 http://localhost:8080
+npm run dev                  # http://localhost:5173
+```
+
+| 명령 | 내용 |
+| --- | --- |
+| `npm run dev` | 개발 서버 |
+| `npm run build` | 타입 검사 + 빌드 (`dist/`) |
+| `npm test` | 테스트 |
+| `npm run lint` | 린트 |
+| `npm run format` | 코드 형식 맞추기 |
+
+## 폴더 구조
+
+```
+src/
+├── api/          # axios 클라이언트, 공통 응답 타입(ApiResponse, ApiError)
+├── app/          # 라우터, 메뉴, TanStack Query 설정
+├── auth/         # 로그인 API, 토큰 저장, AuthProvider, useAuth
+├── components/   # 레이아웃, 로그인 확인(RequireAuth)
+├── config/       # 환경변수
+├── pages/        # 화면. 메뉴 화면은 아직 PlaceholderPage
+└── test/         # 테스트 설정
+```
+
+- 서버를 부를 때는 `api/client`의 `request`를 씁니다. 응답의 `data`만 돌려주고, 실패하면 `ApiError`(`code`, `message`, `status`)를 던집니다.
+- Access 토큰이 만료되면(`TOKEN_EXPIRED`) 자동으로 재발급받아 다시 보냅니다. 재발급도 실패하면 로그인 화면으로 돌아갑니다.
+- 새 화면은 `pages/`에 만들고 `app/router.tsx`의 `PlaceholderPage`를 바꿉니다.
 
 ## 서버 연동
 
