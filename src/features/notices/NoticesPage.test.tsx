@@ -14,6 +14,8 @@ const notice: Notice = {
   id: 8,
   title: '점검 안내',
   content: '12월 20일 새벽에 점검합니다.',
+  isPushed: false,
+  createdBy: { id: 99, name: '운영자' },
   createdAt: '2026-12-12T09:00:00+09:00',
 }
 
